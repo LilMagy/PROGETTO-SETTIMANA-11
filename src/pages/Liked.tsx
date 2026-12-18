@@ -2,6 +2,7 @@ import SongList from '../components/SongList'
 import { fmtTotal } from '../format'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import { clearLiked, selectLiked, selectLikedDuration } from '../store/likedSlice'
+import { playQueue } from '../store/playerSlice'
 
 export default function Liked() {
   const dispatch = useAppDispatch()
@@ -17,6 +18,7 @@ export default function Liked() {
         <>
           <p className="msg">{liked.length} brani · {fmtTotal(total)}</p>
           <div className="actions">
+            <button onClick={() => dispatch(playQueue({ queue: liked, index: 0 }))}>Riproduci tutti</button>
             <button className="ghost" onClick={() => dispatch(clearLiked())}>Svuota</button>
           </div>
           <SongList songs={liked} />

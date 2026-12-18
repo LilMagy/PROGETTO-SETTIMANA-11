@@ -6,6 +6,7 @@ import { CATEGORIES, fetchSection } from '../store/homeSlice'
 export default function Home() {
   const dispatch = useAppDispatch()
   const home = useAppSelector((s) => s.home)
+  const recent = useAppSelector((s) => s.recent.items)
 
   useEffect(() => {
     CATEGORIES.forEach(({ key, query }) => {
@@ -16,6 +17,12 @@ export default function Home() {
   return (
     <>
       <h1>Home</h1>
+      {recent.length > 0 && (
+        <section>
+          <h2>Ascoltati di recente</h2>
+          <SongList songs={recent} />
+        </section>
+      )}
       {CATEGORIES.map(({ key, title }) => (
         <section key={key}>
           <h2>{title}</h2>
